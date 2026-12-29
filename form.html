@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+</head>
+<body>
+
+    <h1>Student Registration Form</h1>
+
+    <form id="My Form">
+
+        <label>Name</label>
+        <input type="text" id="Name" placeholder="Enter Your Name">
+        <br><br>
+
+        <label>Email</label>
+        <input type="text" id="Email" placeholder="Enter Your Email">
+        <br><br>
+
+        <label>Phone Number</label>
+        <input type="text" id="Phone" placeholder="Enter Your Phone Number">
+        <br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <p id="Error" style="color:red;"></p>
+    <p id="Success" style="color:green;"></p>
+
+    <script>
+
+        document.getElementById("My Form").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let Name = document.getElementById("Name").value;
+            let Email = document.getElementById("Email").value;
+            let Phone = document.getElementById("Phone").value;
+
+            let Error = document.getElementById("Error");
+            let Success = document.getElementById("Success");
+
+            Error.textContent = "";
+            Success.textContent = "";
+
+            if (Name == "") {
+                Error.textContent = "Enter Your Name";
+            }
+            else if (!Email.includes("@") || !Email.includes(".")) {
+                Error.textContent = "Enter Your Valid Email";
+            }
+            else if (Phone.length != 10 || isNaN(Phone)) {
+                Error.textContent = "The Number Is Not Valid";
+            }
+            else {
+                Success.textContent = "Form Successfully Completed";
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
